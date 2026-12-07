@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeatherFit - 실시간 날씨 & 옷차림 가이드</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>WeatherFit</h1>
+      <p>실시간 기상 데이터 기반 맞춤형 옷차림 추천 대시보드</p>
+    </header>
+
+    <section class="search-section">
+      <div class="search-box">
+        <input type="text" id="city-input" placeholder="도시명을 입력하세요 (예: Seoul, Tokyo, London, New York)">
+        <button id="search-btn">날씨 조회</button>
+      </div>
+      <div class="quick-cities">
+        <span>추천 도시:</span>
+        <button class="chip" data-city="Seoul">서울</button>
+        <button class="chip" data-city="Busan">부산</button>
+        <button class="chip" data-city="Jeju">제주</button>
+        <button class="chip" data-city="Tokyo">도쿄</button>
+        <button class="chip" data-city="London">런던</button>
+      </div>
+    </section>
+
+    <section class="bookmark-section">
+      <div class="section-header">
+        <h2>즐겨찾기 지역</h2>
+        <span class="sub-text">클릭 시 즉시 날씨를 조회합니다</span>
+      </div>
+      <div id="bookmark-list" class="bookmark-list">
+        <p class="empty-bookmark">저장된 즐겨찾기 지역이 없습니다.</p>
+      </div>
+    </section>
+
+    <div id="status-box" class="status-box hidden"></div>
+
+    <main id="dashboard" class="dashboard hidden">
+      <div class="top-grid">
+        <article class="card weather-card">
+          <div class="card-top">
+            <div>
+              <h2 id="location-name">-</h2>
+              <p id="location-country" class="country-text">-</p>
+            </div>
+            <button id="bookmark-btn" class="bookmark-btn">☆ 즐겨찾기 추가</button>
+          </div>
+          <div class="weather-main">
+            <span id="weather-icon" class="weather-icon">☀️</span>
+            <div class="temp-group">
+              <strong id="current-temp">-°C</strong>
+              <span id="weather-desc">-</span>
+            </div>
+          </div>
+          <div class="weather-details">
+            <div class="detail-item">
+              <span>체감 온도</span>
+              <strong id="apparent-temp">-°C</strong>
+            </div>
+            <div class="detail-item">
+              <span>습도</span>
+              <strong id="humidity">- %</strong>
+            </div>
+            <div class="detail-item">
+              <span>풍속</span>
+              <strong id="wind-speed">- km/h</strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="card outfit-card">
+          <div class="card-top">
+            <h2>오늘의 추천 옷차림</h2>
+            <button id="toggle-tip-btn" class="tip-toggle-btn">상세 팁 접기 ▲</button>
+          </div>
+          <div class="outfit-summary">
+            <span id="outfit-badge" class="badge">-</span>
+            <h3 id="outfit-title">-</h3>
+          </div>
+          <div id="outfit-detail-box" class="outfit-detail-box">
+            <ul id="outfit-items" class="outfit-list"></ul>
+            <p id="weather-advice" class="advice-text">-</p>
+          </div>
+        </article>
+      </div>
+
+      <article class="card chart-card">
+        <h2>향후 12시간 기온 변화 추이</h2>
+        <div class="chart-wrapper">
+          <canvas id="temp-chart"></canvas>
+        </div>
+      </article>
+    </main>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
